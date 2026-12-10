@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THOOK-SUD DNA Affiliate</title>
+    <style>
+        body { background: #1a1a1a; color: #fff; font-family: sans-serif; margin: 0; padding: 20px; }
+        h1 { color: #00BFFF; text-align: center; font-size: 2.5em; } 
+        .sub { text-align: center; color: #ccc; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #444; padding: 12px; text-align: left; }
+        th { background: #333; color: #00BFFF; }
+        tr:nth-child(even) { background: #222; }
+        a { color: #00BFFF; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>THOOK-SUD DNA Affiliate</h1>
+    <div class="sub" id="count">กำลังโหลด...</div>
+    <table>
+        <thead>
+            <tr>
+                <th>ชื่อแคมเปญ</th>
+                <th>ค่าคอม</th>
+                <th>คูปอง</th>
+                <th>ลิงก์</th>
+            </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+    </table>
+
+    <script>
+        fetch('DNA_Affiliate_v29.json')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('count').innerText = `รวม ${data.length} แคมเปญ`;
+                const tbody = document.getElementById('table-body');
+                data.forEach(item => {
+                    const row = `<tr>
+                        <td>${item['ชื่อร้าน/แคมเปญ']}</td>
+                        <td>${item['ค่าคอม%'] || '-'}</td>
+                        <td>${item['คูปอง/โค้ดส่วนลด'] || '-'}</td>
+                        <td><a href="${item['ลิงก์ Affiliate']}" target="_blank">สมัคร</a></td>
+                    </tr>`;
+                    tbody.innerHTML += row;
+                });
+            })
+            .catch(err => {
+                document.getElementById('count').innerText = 'โหลดข้อมูลไม่สำเร็จ';
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
